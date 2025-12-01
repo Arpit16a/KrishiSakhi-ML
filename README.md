@@ -41,7 +41,6 @@ Crop	Target label
 
 Dataset is synthetic but realistic, based on Kerala crop conditions.
 
-📂 Project Structure
 KrishiSakhi-ML/
 │
 ├── crop_recommendation/
@@ -56,10 +55,21 @@ KrishiSakhi-ML/
 │   ├── static/
 │   │   ├── style.css
 │   │   └── images/
+│   │       ├── paddy.jpg
+│   │       ├── coconut.jpg
+│   │       ├── banana.jpg
+│   │       ├── pepper.jpg
+│   │       ├── rubber.jpg
+│   │       ├── ginger.jpg
+│   │       ├── turmeric.jpg
+│   │       ├── tapioca.jpeg
+│   │       ├── cardamom.jpg
+│   │       └── arecanut.jpg
 │   └── templates/
 │       └── index.html
 │
 └── README.md
+
 
 🧠 Machine Learning Workflow
 1. Data Creation
