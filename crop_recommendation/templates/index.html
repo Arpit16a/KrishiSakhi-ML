@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi Sakhi – Crop Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🌾 Kerala Krishi Sakhi – Crop Advisor</h1>
+    <p class="model-info">
+        🧠 Model Used: <strong>Random Forest Classifier</strong> (Accuracy: <strong>100%</strong>)
+    </p>
+        <form action="/predict" method="POST" class="form-grid">
+
+            <!-- Row 1 -->
+            <div class="row">
+                <input type="number" step="0.1" name="ph" placeholder="pH" required>
+                <input type="text" name="district" placeholder="District" required>
+                <input type="text" name="soil" placeholder="Soil Type" required>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="row">
+                <input type="number" name="n" placeholder="Nitrogen (N)" required>
+                <input type="number" name="p" placeholder="Phosphorus (P)" required>
+                <input type="number" name="k" placeholder="Potassium (K)" required>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="row">
+                <input type="number" step="0.1" name="temp" placeholder="Temperature (°C)" required>
+                <input type="number" step="0.1" name="rain" placeholder="Rainfall (mm)" required>
+            </div>
+
+            <button type="submit">Predict Crop</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <h2>Recommended Crop: <span>{{ prediction }}</span></h2>
+            <img src="{{ url_for('static', filename='images/' + prediction|lower + '.jpg') }}" alt="{{ prediction }}" class="crop-image">
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
